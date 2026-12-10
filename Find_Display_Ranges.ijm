@@ -31,6 +31,11 @@ csvPath = "" + csvFile;
 csvDir = File.getParent(csvPath) + File.separator;
 manualMode = startsWith(mode, "Manual");
 
+if (!File.exists(csvPath)) {
+	exit("Z-range CSV not found:\n" + csvPath +
+		"\n \nFiji remembers the last file in each field.\nSelect the z-range CSV for this image folder:\n" + inputDir);
+}
+
 // ---- 1. Read the z-range CSV ----
 lines = split(File.openAsString(csvPath), "\n");
 names = newArray(0);

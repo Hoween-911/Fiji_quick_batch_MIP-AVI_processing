@@ -15,7 +15,10 @@
 
 inputDir = inputDir + File.separator;
 csvPath = "" + csvFile;
-if (!File.exists(csvPath)) exit("CSV not found:\n" + csvPath);
+if (!File.exists(csvPath)) {
+	exit("Z-range CSV not found:\n" + csvPath +
+		"\n \nFiji remembers the last file in each field.\nSelect the z-range CSV for this image folder:\n" + inputDir);
+}
 outDir = inputDir + outName + File.separator;
 File.makeDirectory(outDir);
 
